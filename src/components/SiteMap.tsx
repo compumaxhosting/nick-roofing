@@ -91,6 +91,10 @@ const SiteMap = () => {
      url: "/roofing-repair-ridgewood-nj",
    },
    {
+     name: "Blog - Who to Call to Fix a Leaking Skylight?",
+     url: "/blog/who-to-call-to-fix-a-leaking-skylight",
+   },
+   {
      name: "Blog - Who Can Evaluate Recurring Roof, Window & Wall Leaks?",
      url: "/blog/who-evaluates-recurring-roof-window-wall-leaks",
    },

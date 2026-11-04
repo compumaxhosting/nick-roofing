@@ -13,6 +13,10 @@ export function BlogsOverview() {
 
   const blogs = [
     {
+      name: "Who Should You Call to Fix a Leaking Skylight? A Homeowner's Guide",
+      path: "who-to-call-to-fix-a-leaking-skylight",
+    },
+    {
       name: "Who Can Evaluate Recurring Leaks at Roofs, Windows, and Exterior Walls?",
       path: "who-evaluates-recurring-roof-window-wall-leaks",
     },

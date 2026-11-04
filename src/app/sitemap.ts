@@ -201,6 +201,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/blog/who-to-call-to-fix-a-leaking-skylight`,
+      lastModified: new Date("2026-11-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/blog/who-evaluates-recurring-roof-window-wall-leaks`,
       lastModified: new Date("2026-10-28"),
       changeFrequency: "weekly",
