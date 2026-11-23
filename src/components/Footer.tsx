@@ -26,6 +26,10 @@ export const Footer = () => {
                 quality craftsmanship, honest pricing, and long-lasting roofing
                 solutions.
               </p>
+              <p className="text-sm text-white mt-4">
+                New Jersey Roofing Contractor Registration <br />
+                Registration Number: 13VH10428900
+              </p>
             </div>
 
             {/* QUICK LINKS – OLD LINKS KEPT */}
