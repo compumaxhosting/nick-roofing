@@ -13,6 +13,10 @@ export function BlogsOverview() {
 
   const blogs = [
     {
+      name: "Affordable Roofers Near Me in Hawthorne, NJ",
+      path: "affordable-roofers-near-me-hawthorne-nj",
+    },
+    {
       name: "Who Should You Call to Fix a Leaking Skylight? A Homeowner's Guide",
       path: "who-to-call-to-fix-a-leaking-skylight",
     },
@@ -149,7 +153,7 @@ export function BlogsOverview() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 max-h-[350px] overflow-y-auto pr-2">
                   {blogs.map((plan, index) => (
-                    <Link key={index} href={plan.path}>
+                    <Link key={index} href={`/blog/${plan.path}`}>
                       <div
                         className="group p-2 h-full min-h-[50px] flex items-center rounded-lg bg-gray-300 hover:bg-primary shadow-sm hover:shadow-md cursor-pointer transition-all"
                         onClick={() => setIsOpen(false)}

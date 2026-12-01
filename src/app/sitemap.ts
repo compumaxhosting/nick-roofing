@@ -75,6 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/blog/affordable-roofers-near-me-hawthorne-nj`,
+      lastModified: new Date("2026-12-01"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/blog/skylight-repair-hawthorne-nj`,
       lastModified: new Date(),
       changeFrequency: "weekly",

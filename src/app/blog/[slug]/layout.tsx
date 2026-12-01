@@ -153,6 +153,10 @@ const generateBlogSchema = (blog: Blog, slug: string) => {
 
     description: blog.metadescription || "",
 
+    keywords: blog.keywords
+      ? blog.keywords.split(",").map((keyword) => keyword.trim())
+      : [],
+
     image: imageUrl,
 
     author: {

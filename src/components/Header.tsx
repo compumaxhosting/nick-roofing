@@ -48,7 +48,7 @@ export default function Header() {
   const isServiceActive = serviceLinks.some((item) => pathname === item.href);
 
   return (
-    <header className="bg-[#E07B3B] w-full relative z-50">
+    <header className="sticky top-0 z-50 w-full bg-[#E07B3B]">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         {/* Logo */}
         <Link href="/">

@@ -90,7 +90,13 @@ export default async function BlogPage({ params }: PageProps) {
                   >
                     {section.title}
                   </h2>
-                  <div className="text-slate-800 text-xl md:text-2xl leading-relaxed text-justify">
+                  <div
+                    className={`text-slate-800 text-justify ${
+                      blog.slug === "affordable-roofers-near-me-hawthorne-nj"
+                        ? "text-base leading-7"
+                        : "text-xl md:text-2xl leading-relaxed"
+                    }`}
+                  >
                     {section.paragraph}
                   </div>
                 </article>

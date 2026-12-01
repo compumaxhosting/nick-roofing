@@ -31,6 +31,10 @@ const SiteMap = () => {
    { name: "Contact", url: "/contact" },
    { name: "Blog Home", url: "/blog" },
    {
+     name: "Blog - Affordable Roofers Near Me in Hawthorne, NJ",
+     url: "/blog/affordable-roofers-near-me-hawthorne-nj",
+   },
+   {
      name: "Blog - Gutter Installation Hawthorne NJ Blog",
      url: "/blog/gutter-installation-hawthorne-nj",
    },
