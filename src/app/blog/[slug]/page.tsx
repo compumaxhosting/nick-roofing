@@ -11,6 +11,12 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+  return BlogsData.map((blog) => ({ slug: blog.slug }));
+}
+
 export default async function BlogPage({ params }: PageProps) {
   // ✅ Await params before using it (required in Next.js 15+)
   const { slug } = await params;

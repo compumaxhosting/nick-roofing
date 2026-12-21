@@ -1,6 +1,8 @@
 // app/layout.tsx
 import type { Metadata } from "next";
 import { Oswald, Open_Sans } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import WebVitals from "@/components/WebVitals";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -180,6 +182,8 @@ export default function RootLayout({
       </head>
       <body className={`${oswald.variable} ${openSans.variable} antialiased`}>
         {children}
+        <WebVitals />
+        <SpeedInsights />
       </body>
     </html>
   );

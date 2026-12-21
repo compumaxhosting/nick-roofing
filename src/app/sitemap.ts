@@ -1,8 +1,13 @@
 ﻿// app/sitemap.ts
 import type { MetadataRoute } from "next";
+import { BlogsData } from "@/data/BlogsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.nickroofing.com";
+  const getBlogDate = (blog: (typeof BlogsData)[number]) => {
+    const parsedDate = new Date(blog.publishedAt || blog.date);
+    return Number.isNaN(parsedDate.getTime()) ? new Date("2025-01-01") : parsedDate;
+  };
 
   return [
     {
@@ -74,18 +79,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    {
-      url: `${baseUrl}/blog/affordable-roofers-near-me-hawthorne-nj`,
-      lastModified: new Date("2026-12-01"),
-      changeFrequency: "weekly",
+    ...BlogsData.map((blog) => ({
+      url: `${baseUrl}/blog/${blog.slug}`,
+      lastModified: getBlogDate(blog),
+      changeFrequency: "weekly" as const,
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/skylight-repair-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    })),
     {
       url: `${baseUrl}/site-map`,
       lastModified: new Date(),
@@ -93,136 +92,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/blog/new-jersey-weather-home-waterproofing-guide`,
+      url: `${baseUrl}/book-appointment`,
       lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/top-signs-you-need-roof-repair-services-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/gutter-installation-hawthorne`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/how-new-siding-increases-property-value-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/what-to-expect-roof-repair-service-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/seasonal-roof-maintenance-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/protect-home-moisture-damage-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/hawthorne-nj-roofing-repair-specialists-you-can-trust`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/how-to-know-when-its-time-to-repair-or-replace-your-roof`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/stop-leaks-before-they-start-waterproofing-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/skylight-installation-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/gutter-installation-hawthorne`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/best-roofing-contractors-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/siding-installation-cost-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-{
-      url: `${baseUrl}/blog/skylight-maintenance-services-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/basement-waterproofing-near-me-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/roof-repair-hawthorne-nj-cost-guide-2026`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/why-hawthorne-nj-homeowners-are-upgrading-homes-with-new-siding`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/gutter-maintenance-checklist-hawthorne-nj`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/who-to-call-to-fix-a-leaking-skylight`,
-      lastModified: new Date("2026-11-04"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/who-evaluates-recurring-roof-window-wall-leaks`,
-      lastModified: new Date("2026-10-28"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog/basement-leaking-after-heavy-rain-hawthorne-nj`,
-      lastModified: new Date("2026-10-21"),
-      changeFrequency: "weekly",
-      priority: 0.8,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/roofing-contractor-clifton-nj`,
